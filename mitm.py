@@ -122,7 +122,8 @@ class Actions:
 
     async def ask(data):
         if isinstance(data, DNSFlow):
-            descr = f'DNS ({mitmproxy.dns.types.to_str(data.type)}) {data.name}'
+            question = data.request.questions[0]
+            descr = f'DNS ({mitmproxy.dns.types.to_str(question.type)}) {question.name}'
         elif isinstance(data, mitmproxy.http.HTTPFlow):
             descr = f'HTTP {data.request.method.upper()} to {data.request.pretty_url}'
         elif isinstance(data, mitmproxy.flow.Flow):

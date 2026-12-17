@@ -5,6 +5,8 @@ Ad-hoc network sandboxing tool.
 Run your command in a network namespace and funnel the network traffic
 through [mitmproxy](https://www.mitmproxy.org/) with configurable allow/block rules.
 
+> NOTE: This codebase was developed with AI assistance
+
 ## Installation + quick usage
 
 You need these dependencies
