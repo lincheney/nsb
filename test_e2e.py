@@ -179,8 +179,7 @@ class TestProtoMatcher(NsbTestCase):
 
 class TestQuicMatcher(NsbTestCase):
 
-    @classmethod
-    def setUpClass(cls):
+    def setUp(self):
         out = subprocess.run(['curl', '-V'], capture_output=True, text=True).stdout
         if 'HTTP3' not in out:
             raise unittest.SkipTest('curl lacks HTTP3 support')
