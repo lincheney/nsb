@@ -75,9 +75,17 @@ class TestDefaults(NsbTestCase):
         options = ('--set=nsb_allow_direct_ip=0.0.0.0/0',)
         self.assertHttpOk(self.http([ALLOW_ALL], 'http://1.1.1.1', options=options))
 
+    def test_allow_all_http_direct_ip_non_443(self):
+        options = ('--set=nsb_allow_direct_ip=0.0.0.0/0',)
+        self.assertHttpOk(self.http([ALLOW_ALL], 'http://1.1.1.1:8080', options=options))
+
     def test_allow_all_https_direct_ip(self):
         options = ('--set=nsb_allow_direct_ip=0.0.0.0/0',)
         self.assertHttpOk(self.http([ALLOW_ALL], 'https://1.1.1.1', options=options))
+
+    def test_allow_all_https_direct_ip_non_443(self):
+        options = ('--set=nsb_allow_direct_ip=0.0.0.0/0',)
+        self.assertHttpOk(self.http([ALLOW_ALL], 'https://1.1.1.1:8443', options=options))
 
     def test_allow_all_http(self):
         self.assertHttpOk(self.http([ALLOW_ALL], 'http://google.com'))
@@ -383,6 +391,11 @@ class TestDomainFronting(NsbTestCase):
     def test_matching_host_allowed(self):
         self.assertHttpOk(self.http([ALLOW_ALL], 'https://google.com'))
 
+    def test_http_on_nonstandard_port_allowed(self):
+        self.assertHttpOk(self.http([ALLOW_ALL], 'http://cloudflare.com:8080'))
+
+    def test_https_on_nonstandard_port_allowed(self):
+        self.assertHttpOk(self.http([ALLOW_ALL], 'https://cloudflare.com:8443'))
 
 class TestRedirectAllDns(NsbTestCase):
 

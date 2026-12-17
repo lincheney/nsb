@@ -258,11 +258,11 @@ class NSB:
         if data.client_conn.tls and not (sni := data.client_conn.sni):
             # allow no SNI if accessing ip directly
             ip = try_as_ip_address(data.server_conn.address[0])
-            if not (isinstance(data, mitmproxy.http.HTTPFlow) and ip and try_as_ip_address(data.request.host_header) == ip):
+            if not (isinstance(data, mitmproxy.http.HTTPFlow) and ip and try_as_ip_address(data.request.pretty_host) == ip):
                 return True
 
         header = None
-        if isinstance(data, mitmproxy.http.HTTPFlow) and not (header := data.request.host_header):
+        if isinstance(data, mitmproxy.http.HTTPFlow) and not (header := data.request.pretty_host):
             return True
 
         if sni and dns and sni not in dns:
