@@ -104,7 +104,8 @@ class Handler:
         for proc in self.processes:
             if proc.returncode is None:
                 try:
-                    proc.kill()
+                    os.kill(-proc.pid, signal.SIGKILL)
+                    #  proc.kill()
                 except ProcessLookupError:
                     pass
 
