@@ -250,20 +250,21 @@ unshare --map-user {os.geteuid()} --map-group {os.getegid()} -- \\
 
         try:
             os.close(w)
-            reader = asyncio.StreamReader()
-            await asyncio.get_running_loop().connect_read_pipe(lambda: asyncio.StreamReaderProtocol(reader), os.fdopen(r, 'rb'))
+            read_event = asyncio.Event()
+            loop = asyncio.get_running_loop()
+            loop.add_reader(r, read_event.set)
 
-            read_task = asyncio.create_task(reader.read())
+            read_task = asyncio.create_task(read_event.wait())
             wait_task = asyncio.create_task(proc.wait())
             done, pending = await asyncio.wait([read_task, wait_task], return_when=asyncio.FIRST_COMPLETED)
 
             if wait_task in done:
                 # mitmdump exited
-                read_task.cancel()
+                loop.remove_reader(r)
                 raise Exception(f'mitmdump exited with code {proc.returncode} before becoming ready')
 
             wait_task.cancel()
-            if read_task.result() != b'1':
+            if os.read(r, 1) != b'1':
                 raise Exception('mitmdump failed to start properly')
 
         except Exception:
